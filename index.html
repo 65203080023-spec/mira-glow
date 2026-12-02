@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIRA GLOW | Beauty • Skincare • Makeup</title>
+    <!-- Google Fonts: Cormorant Garamond & Playfair Display สำหรับภาษาอังกฤษ / Prompt สำหรับภาษาไทย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:wght@500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo-link">
+                <img src="images/logo.png" alt="MIRA GLOW Logo" class="nav-logo">
+            </a>
+
+            <!-- ปุ่ม Hamburger สำหรับมือถือ -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li>
+                        <a href="#home" class="nav-link">
+                            <img src="images/icon-01.png" alt="" class="nav-icon">
+                            <span>หน้าแรก</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#highlights" class="nav-link">
+                            <img src="images/icon-05.png" alt="" class="nav-icon">
+                            <span>จุดเด่นแบรนด์</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#products" class="nav-link">
+                            <img src="images/icon-03.png" alt="" class="nav-icon">
+                            <span>สินค้าแนะนำ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#promotion" class="nav-link">
+                            <img src="images/icon-04.png" alt="" class="nav-icon">
+                            <span>โปรโมชั่น</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact" class="nav-link">
+                            <img src="images/icon-02.png" alt="" class="nav-icon">
+                            <span>ติดต่อเรา</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section (ใช้ภาพ banner.jpg เต็มความกว้าง และครอบลิงก์ไปยังส่วนสินค้า) -->
+    <section id="home" class="hero-section">
+        <a href="#products" class="hero-banner-link" title="คลิกเพื่อเลือกชมสินค้า MIRA GLOW">
+            <img src="images/banner.jpg" alt="MIRA GLOW สวยในแบบของคุณ เปล่งประกายในทุกวัน" class="hero-banner-img">
+        </a>
+    </section>
+
+    <!-- 3. Brand Highlights / Features (ใช้ไอคอน icon-01 ถึง icon-05) -->
+    <section id="highlights" class="highlights-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="en-subtitle">WHY CHOOSE US</span>
+                <h2 class="section-title">ทำไมวัยใสถึงหลงรัก MIRA GLOW</h2>
+                <div class="gold-divider"></div>
+                <p class="section-desc">คัดสรรสิ่งที่ดีที่สุดเพื่อผิวสวยกระจ่างใสอย่างเป็นธรรมชาติ ในราคาที่เข้าถึงได้</p>
+            </div>
+
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="icon-wrapper">
+                        <img src="images/icon-05.png" alt="อ่อนโยนต่อผิว">
+                    </div>
+                    <h3>อ่อนโยนต่อผิววัยรุ่น</h3>
+                    <p>สารสกัดจากธรรมชาติ ปราศจากสารระคายเคือง เหมาะกับทุกสภาพผิว</p>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="icon-wrapper">
+                        <img src="images/icon-04.png" alt="ราคาสบายกระเป๋า">
+                    </div>
+                    <h3>ราคาสบายกระเป๋า</h3>
+                    <p>เริ่มต้นเพียง 199 บาท คุ้มค่า คุ้มราคา นักเรียนนักศึกษาเข้าถึงง่าย</p>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="icon-wrapper">
+                        <img src="images/icon-03.png" alt="ช้อปง่าย ส่งไว">
+                    </div>
+                    <h3>ช้อปง่าย ส่งไวทันใจ</h3>
+                    <p>แพ็กสินค้าอย่างดี จัดส่งรวดเร็วทั่วประเทศ พร้อมรับประกันของแท้ 100%</p>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="icon-wrapper">
+                        <img src="images/icon-01.png" alt="ใช้ได้ทุกวัน">
+                    </div>
+                    <h3>รูทีนผิวใสในทุกวัน</h3>
+                    <p>ครบจบทั้งทำความสะอาด บำรุง และปกป้องผิวจากแสงแดดในขั้นตอนเดียว</p>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="icon-wrapper">
+                        <img src="images/icon-02.png" alt="ตัวแทนและช่องทางจำหน่าย">
+                    </div>
+                    <h3>สั่งซื้อง่ายหลากหลายช่องทาง</h3>
+                    <p>พร้อมให้คำปรึกษาปัญหาผิวฟรี และสั่งซื้อได้สะดวกผ่านช่องทางออนไลน์</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Product Showcase Grid (แสดงภาพ product-01 ถึง product-03 และเปิด Modal เมื่อคลิก) -->
+    <section id="products" class="products-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="en-subtitle">OUR COLLECTION</span>
+                <h2 class="section-title">ไอเทมเด็ด เสกผิวใสสไตล์ MIRA GLOW</h2>
+                <div class="gold-divider"></div>
+                <p class="section-desc">คลิกที่ภาพสินค้าเพื่อดูรายละเอียดส่วนผสมและวิธีใช้</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- สินค้าชิ้นที่ 1 -->
+                <div class="product-card" data-product="toner" role="button" tabindex="0" aria-label="ดูรายละเอียด MIRA GLOW Brightening Toner">
+                    <img src="images/product-01.jpg" alt="MIRA GLOW Brightening Toner ราคา 390 บาท" class="product-img">
+                </div>
+
+                <!-- สินค้าชิ้นที่ 2 -->
+                <div class="product-card" data-product="sunscreen" role="button" tabindex="0" aria-label="ดูรายละเอียด MIRA GLOW Daily Sunscreen">
+                    <img src="images/product-02.jpg" alt="MIRA GLOW Daily Sunscreen ราคา 259 บาท" class="product-img">
+                </div>
+
+                <!-- สินค้าชิ้นที่ 3 -->
+                <div class="product-card" data-product="cleanser" role="button" tabindex="0" aria-label="ดูรายละเอียด MIRA GLOW Gentle Facial Cleanser">
+                    <img src="images/product-03.jpg" alt="MIRA GLOW Gentle Facial Cleanser ราคา 199 บาท" class="product-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Special Promotion Section (แสดงภาพ promotion.jpg พร้อมปุ่มกด) -->
+    <section id="promotion" class="promotion-section section-padding">
+        <div class="container">
+            <div class="promo-container">
+                <div class="promo-image-box">
+                    <img src="images/promotion.jpg" alt="โปรโมชั่นพิเศษ MIRA GLOW" class="promo-img">
+                </div>
+                <div class="promo-content">
+                    <span class="promo-badge">SPECIAL DEAL</span>
+                    <h2 class="promo-title">ดีลสุดคุ้ม เฉพาะสั่งซื้อผ่านเว็บไซต์!</h2>
+                    <p class="promo-text">
+                        ดูแลผิวครบเซ็ตในราคาสุดพิเศษ จับคู่ไอเทมโปรดของคุณวันนี้ รับส่วนลดทันทีพร้อมจัดส่งฟรีทั่วประเทศ 
+                        เหมาะสำหรับมือใหม่หัดดูแลผิวและวัยใสที่ต้องการผิวโกลว์สุขภาพดี
+                    </p>
+                    <div class="promo-actions">
+                        <a href="#contact" class="btn-primary">รับสิทธิ์โปรโมชั่น / สั่งซื้อเลย</a>
+                        <a href="#products" class="btn-outline">ดูสินค้าทั้งหมด</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer & Contact Section -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="images/logo.png" alt="MIRA GLOW" class="footer-logo">
+                    <p class="footer-tagline">สวยในแบบของคุณ เปล่งประกายในทุกวัน<br>เครื่องสำอางและสกินแคร์ที่เข้าใจผิววัยรุ่น</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>เมนูลัด</h4>
+                    <ul>
+                        <li><a href="#home">หน้าแรก</a></li>
+                        <li><a href="#highlights">จุดเด่นแบรนด์</a></li>
+                        <li><a href="#products">รายการสินค้า</a></li>
+                        <li><a href="#promotion">โปรโมชั่นพิเศษ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>ช่องทางสั่งซื้อและติดต่อเรา</h4>
+                    <p>สอบถามข้อมูลสินค้า ปรึกษาสภาพผิว หรือสั่งซื้อได้ทุกวัน เวลา 09.00 - 21.00 น.</p>
+                    <div class="social-buttons">
+                        <a href="https://line.me" target="_blank" rel="noopener" class="btn-primary">แชทสั่งซื้อผ่าน LINE</a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-outline">Instagram</a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener" class="btn-outline">TikTok Shop</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 MIRA GLOW. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal แสดงรายละเอียดสินค้าเมื่อคลิกที่การ์ดสินค้า -->
+    <div class="modal-overlay" id="productModal" aria-hidden="true">
+        <div class="modal-box">
+            <button class="modal-close" id="modalCloseBtn" aria-label="ปิดหน้าต่าง">&times;</button>
+            <div class="modal-body">
+                <div class="modal-img-wrap">
+                    <img src="" alt="" id="modalProductImg">
+                </div>
+                <div class="modal-info">
+                    <span class="en-subtitle" id="modalProductCategory">SKINCARE</span>
+                    <h3 id="modalProductTitle">ชื่อสินค้า</h3>
+                    <p class="modal-price" id="modalProductPrice">ราคา 0 บาท</p>
+                    <div class="gold-divider left"></div>
+                    <p class="modal-desc" id="modalProductDesc">รายละเอียดสินค้า</p>
+                    <ul class="modal-features" id="modalProductFeatures"></ul>
+                    <a href="#contact" class="btn-primary modal-order-btn" id="modalOrderBtn">สั่งซื้อสินค้าชิ้นนี้</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

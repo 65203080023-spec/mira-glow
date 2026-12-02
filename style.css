@@ -1,0 +1,707 @@
+/* =========================================
+   1. CSS Variables & Color Palette
+   ========================================= */
+:root {
+    --bg-main: #FDF8F8;          /* Soft Blush White - พื้นหลังหลัก */
+    --bg-secondary: #F7E8E8;     /* Pale Rose - พื้นหลังรอง / Card */
+    --text-primary: #573D40;     /* Dark Mocha - ข้อความหลัก */
+    --text-secondary: #C77A84;   /* Dusty Rose - ข้อความรอง / หัวข้อเด่น */
+    --btn-primary: #C6727E;      /* Rosewood Pink - ปุ่มกดหลัก */
+    --btn-hover: #B05D69;        /* สีปุ่มเมื่อชี้เมาส์ */
+    --accent-gold: #C9A66B;      /* Champagne Gold - เส้นขอบ / ตกแต่ง */
+    --white: #FFFFFF;
+    --shadow-soft: 0 8px 20px rgba(199, 122, 132, 0.15);
+    --shadow-hover: 0 14px 28px rgba(199, 122, 132, 0.25);
+
+    --font-en: 'Cormorant Garamond', 'Playfair Display', serif;
+    --font-th: 'Prompt', sans-serif;
+}
+
+/* =========================================
+   2. Reset & Base Styles
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* เว้นระยะให้ Sticky Navbar */
+}
+
+body {
+    font-family: var(--font-th);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+/* =========================================
+   3. Typography & Section Headers
+   ========================================= */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.en-subtitle {
+    display: inline-block;
+    font-family: var(--font-en);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+}
+
+.section-desc {
+    font-size: 1rem;
+    color: var(--text-primary);
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+.gold-divider {
+    width: 60px;
+    height: 2px;
+    background-color: var(--accent-gold);
+    margin: 0 auto 16px;
+    border-radius: 2px;
+}
+
+.gold-divider.left {
+    margin: 12px 0 18px;
+}
+
+/* =========================================
+   4. Buttons (Capsule Style)
+   ========================================= */
+.btn-primary,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-family: var(--font-th);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--btn-primary);
+    color: var(--white);
+    border: 1.5px solid var(--btn-primary);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover {
+    background-color: var(--btn-hover);
+    border-color: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1.5px solid var(--accent-gold);
+}
+
+.btn-outline:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--btn-primary);
+    color: var(--btn-primary);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. Sticky Navigation Bar
+   ========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(253, 248, 248, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201, 166, 107, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow-soft);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.nav-logo {
+    height: 62px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.04);
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 24px;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 50px;
+}
+
+.nav-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+/* Mobile Hamburger Button */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* =========================================
+   6. Hero Section
+   ========================================= */
+.hero-section {
+    width: 100%;
+    background-color: var(--bg-main);
+}
+
+.hero-banner-link {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-banner-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.hero-banner-link:hover .hero-banner-img {
+    transform: scale(1.01);
+}
+
+/* =========================================
+   7. Brand Highlights Section
+   ========================================= */
+.highlights-section {
+    background-color: var(--bg-main);
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.highlight-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid rgba(201, 166, 107, 0.45);
+    border-radius: 20px;
+    padding: 28px 18px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent-gold);
+}
+
+.icon-wrapper {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background-color: var(--white);
+    border: 1.5px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+}
+
+.icon-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.highlight-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.highlight-card p {
+    font-size: 0.88rem;
+    color: var(--text-primary);
+}
+
+/* =========================================
+   8. Product Showcase Grid
+   ========================================= */
+.products-section {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid rgba(201, 166, 107, 0.25);
+    border-bottom: 1px solid rgba(201, 166, 107, 0.25);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    border-radius: 16px;
+    border: 1px solid var(--accent-gold);
+    overflow: hidden;
+    background-color: var(--white);
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.product-img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.03);
+}
+
+/* =========================================
+   9. Promotion Section
+   ========================================= */
+.promotion-section {
+    background-color: var(--bg-main);
+}
+
+.promo-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 44px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--accent-gold);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: var(--shadow-soft);
+}
+
+.promo-image-box {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(201, 166, 107, 0.5);
+    box-shadow: var(--shadow-soft);
+}
+
+.promo-img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.promo-image-box:hover .promo-img {
+    transform: scale(1.02);
+}
+
+.promo-badge {
+    display: inline-block;
+    font-family: var(--font-en);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--white);
+    background-color: var(--accent-gold);
+    padding: 4px 16px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+.promo-title {
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.35;
+}
+
+.promo-text {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+}
+
+.promo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* =========================================
+   10. Footer & Contact
+   ========================================= */
+.footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--accent-gold);
+    padding: 60px 0 24px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    height: 85px;
+    width: auto;
+    margin-bottom: 14px;
+}
+
+.footer-tagline {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+}
+
+.footer h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.footer-links a:hover {
+    color: var(--text-secondary);
+    padding-left: 5px;
+}
+
+.footer-contact p {
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+}
+
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201, 166, 107, 0.35);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    opacity: 0.85;
+}
+
+/* =========================================
+   11. Product Detail Modal
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(87, 61, 64, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    background-color: var(--bg-main);
+    border: 1.5px solid var(--accent-gold);
+    border-radius: 24px;
+    max-width: 780px;
+    width: 100%;
+    position: relative;
+    padding: 32px;
+    box-shadow: var(--shadow-hover);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.open .modal-box {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-gold);
+    color: var(--text-primary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    background-color: var(--btn-primary);
+    color: var(--white);
+}
+
+.modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.modal-img-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--accent-gold);
+}
+
+.modal-info h3 {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.modal-price {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.modal-desc {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+.modal-features {
+    list-style: none;
+    margin-bottom: 24px;
+}
+
+.modal-features li {
+    font-size: 0.9rem;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.modal-features li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
+}
+
+/* =========================================
+   12. Responsive Breakpoints (Tablet & Mobile)
+   ========================================= */
+@media (max-width: 992px) {
+    .highlights-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .promo-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .promo-actions {
+        justify-content: center;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-main);
+        border-bottom: 1px solid var(--accent-gold);
+        padding: 16px 20px;
+        display: none;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .nav-menu.active {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .nav-link {
+        width: 100%;
+    }
+
+    .section-padding {
+        padding: 56px 0;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .modal-body {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-img-wrap {
+        max-width: 240px;
+        margin: 0 auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .highlights-grid {
+        grid-template-columns: 1fr;
+    }
+}
